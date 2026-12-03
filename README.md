@@ -70,7 +70,7 @@ the remaining steps.
 | **Requirements file** | [requirements.txt](requirements.txt) — 36 pinned packages; torch installs separately, see Setup |
 | **Dataset** | too large for GitHub (several GB): [Google Drive](https://drive.google.com/drive/folders/1kOM_NxRGCYLPbaEtoS-phzAVmrRyPaYg?usp=drive_link) |
 | **Trained weights** | not in the repository: [Google Drive](https://drive.google.com/drive/folders/1RDyoPWymkAwlDKERpMkT_do5iyZg91Xg?usp=drive_link) |
-| **Screen recording** | a full run over Mannheim: `TODO: paste the link here` |
+| **Screen recording** | a full run over Mannheim, submitted with the coursework (not published here) |
 
 The dataset and the weights are delivered separately because GitHub caps a file
 at 100 MB. Everything needed to regenerate the dataset from scratch is in
@@ -232,14 +232,15 @@ Even coverage matters because the assignment asks for month-to-month change.
 satellite looked from. Mixing passes from different tracks makes identical
 ground read differently, which the model would learn as a false change.
 
-**31 regions worldwide, split by region.** 18 for training, three per class at
-class transitions. Validation and test are **one region dominated by each
-class**, so every class is scored in both — chosen by measurement: each has
-radar in all 12 months, and ESA WorldCover confirms the class dominates. That
-check rejected two obvious-sounding picks (a "steppe" that was 81% lake, and a
-lake box with no shoreline). Splitting by whole region, never by tile, keeps
-near-identical neighbouring tiles from sitting on both sides and inflating the
-score.
+**37 regions worldwide, split by region.** 24 for training: three for each of
+the six main classes, placed at class transitions, and two for each of the three
+rare ones. Validation is six regions, **one dominated by each main class**. Test
+is seven: one picked for each main class, plus Mannheim. The validation and test
+picks were chosen by measurement: radar in all 12 months, and the class mix
+checked against ESA WorldCover. That check rejected two obvious-sounding picks
+(a "steppe" that was 81% lake, and a lake box with no shoreline). Splitting by
+whole region, never by tile, keeps near-identical neighbouring tiles from
+sitting on both sides and inflating the score.
 
 **Mannheim is a test region,** so the screen recording shows a city the model
 never trained on.
